@@ -21,8 +21,5 @@ public class pushAtBottom {
         S.push(74);
         S.push(54);
         pushBottom(S, 33);
-        while(!S.isEmpty()) {
-            System.out.println(S.pop());
-        }
     }
 }
