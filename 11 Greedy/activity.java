@@ -21,7 +21,7 @@ public class activity {
         // Use when array is sorted
         // ans.add(0)
         // int lastEnd = 0;
-        // for(int i=0;i<et.length;i++) {
+        // for(int i=1;i<et.length;i++) {
         //     if(st[i]>=lastEnd) {
         //         max++;
         //         ans.add(i);
@@ -44,5 +44,5 @@ public class activity {
         for(int i=0;i<ans.size();i++) {
             System.out.println("A"+ans.get(i));
         }
-    }    
+    }
 }
