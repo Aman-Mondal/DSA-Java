@@ -32,7 +32,7 @@ public class activity {
         // Use when array is unsorted
         ans.add(activity[0][0]);
         int lastEnd = activity[0][2];
-        for(int i=0;i<activity.length;i++) {
+        for(int i=1;i<activity.length;i++) {
             if(activity[i][1]>=lastEnd) {
                 max++;
                 ans.add(activity[i][0]);
