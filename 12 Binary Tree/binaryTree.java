@@ -55,6 +55,16 @@ public class binaryTree {
             postodr(root.right);
             System.out.print(root.data+" ");
         }
+
+        // height of tree
+        public int height(Node root) {
+            if(root == null) {
+                return 0;
+            }
+            int lht = height(root.left);
+            int rht = height(root.right);
+            return Math.max(lht, rht)+1;
+        }
     }
 
     public static void main(String[] args) {
@@ -66,5 +76,7 @@ public class binaryTree {
         tree.inodr(root);
         System.out.println();
         tree.postodr(root);
+        System.out.println();
+        System.out.println(tree.height(root));
     }
 }
