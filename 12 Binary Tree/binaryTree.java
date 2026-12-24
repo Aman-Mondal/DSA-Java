@@ -32,7 +32,7 @@ public class binaryTree {
                 return;
             }
             inodr(root.left);
-            System.out.print(root.data+" ");
+            System.out.print(root.data + " ");
             inodr(root.right);
         }
 
@@ -41,7 +41,7 @@ public class binaryTree {
             if (root == null) {
                 return;
             }
-            System.out.print(root.data+" ");
+            System.out.print(root.data + " ");
             preodr(root.left);
             preodr(root.right);
         }
@@ -53,17 +53,35 @@ public class binaryTree {
             }
             postodr(root.left);
             postodr(root.right);
-            System.out.print(root.data+" ");
+            System.out.print(root.data + " ");
         }
 
         // height of tree
         public int height(Node root) {
-            if(root == null) {
+            if (root == null) {
                 return 0;
             }
             int lht = height(root.left);
             int rht = height(root.right);
-            return Math.max(lht, rht)+1;
+            return Math.max(lht, rht) + 1;
+        }
+
+        public int count(Node root) {
+            if (root == null) {
+                return 0;
+            }
+            int l = count(root.left);
+            int r = count(root.right);
+            return l + r + 1;
+        }
+
+        public int sumNode(Node root) {
+            if (root == null) {
+                return 0;
+            }
+            int l = sumNode(root.left);
+            int r = sumNode(root.right);
+            return l + r + root.data;
         }
     }
 
@@ -78,5 +96,7 @@ public class binaryTree {
         tree.postodr(root);
         System.out.println();
         System.out.println(tree.height(root));
+        System.out.println("Total Nodes : "+tree.count(root));
+        System.out.println("Sum of Nodes : "+tree.sumNode(root));
     }
 }
