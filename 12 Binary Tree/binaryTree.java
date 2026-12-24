@@ -10,12 +10,14 @@ public class binaryTree {
             this.right = null;
         }
     }
-    static class BinaryTree{
+
+    static class BinaryTree {
         static int idx = -1;
+
         // Build tree using preorder traversal give -1 is null
         public Node buildTree(int[] nodes) {
             idx++;
-            if(nodes[idx]==-1) {
+            if (nodes[idx] == -1) {
                 return null;
             }
             Node newNode = new Node(nodes[idx]);
@@ -23,10 +25,46 @@ public class binaryTree {
             newNode.right = buildTree(nodes);
             return newNode;
         }
+
+        // Inorder Traversal
+        public void inodr(Node root) {
+            if (root == null) {
+                return;
+            }
+            inodr(root.left);
+            System.out.print(root.data+" ");
+            inodr(root.right);
+        }
+
+        // Preorder Traversal
+        public void preodr(Node root) {
+            if (root == null) {
+                return;
+            }
+            System.out.print(root.data+" ");
+            preodr(root.left);
+            preodr(root.right);
+        }
+
+        // Postorder Traversal
+        public void postodr(Node root) {
+            if (root == null) {
+                return;
+            }
+            postodr(root.left);
+            postodr(root.right);
+            System.out.print(root.data+" ");
+        }
     }
+
     public static void main(String[] args) {
-        int[] nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
+        int[] nodes = { 1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1 };
         BinaryTree tree = new BinaryTree();
-        tree.buildTree(nodes);
+        Node root = tree.buildTree(nodes);
+        tree.preodr(root);
+        System.out.println();
+        tree.inodr(root);
+        System.out.println();
+        tree.postodr(root);
     }
 }
