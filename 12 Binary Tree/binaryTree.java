@@ -83,6 +83,18 @@ public class binaryTree {
             int r = sumNode(root.right);
             return l + r + root.data;
         }
+
+        public int diameter(Node root) {
+            if(root==null) {
+                return 0;
+            }
+            int ltDia = diameter(root.left);
+            int lht = height(root.left);
+            int rtDia = diameter(root.right);
+            int rht = height(root.right);
+            int selfDia = lht+rht+1;
+            return Math.max(selfDia,Math.max(ltDia, rtDia));
+        }
     }
 
     public static void main(String[] args) {
@@ -98,5 +110,6 @@ public class binaryTree {
         System.out.println(tree.height(root));
         System.out.println("Total Nodes : "+tree.count(root));
         System.out.println("Sum of Nodes : "+tree.sumNode(root));
+        System.out.println(tree.diameter(root));
     }
 }
