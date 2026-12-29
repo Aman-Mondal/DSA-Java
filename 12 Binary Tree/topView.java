@@ -1,6 +1,8 @@
 import java.util.*;
 import java.util.LinkedList;
 
+import javax.swing.tree.TreeNode;
+
 public class topView {
 
     static class Node {
@@ -56,6 +58,46 @@ public class topView {
             System.out.println(curr.data);
         }
     }
+
+    public List<Integer> rightSideView(Node root) {
+        List<Integer> ans = new ArrayList<>();
+        if(root == null) {
+            return ans;
+        }
+        Queue<Info> q = new LinkedList<>();
+        HashMap<Integer, Node> map = new HashMap<>();
+        int max = 0;
+        q.add(new Info(root, 0));
+        q.add(null);
+        while(!q.isEmpty()) {
+            Info curr = q.remove();
+            if(curr==null) {
+                if(q.isEmpty()) {
+                    break;
+                } else {
+                    q.add(null);
+                }
+            } else {
+                if(!map.containsKey(curr.hd)) {
+                    map.put(curr.hd, curr.node);
+                }
+                if(curr.node.right != null) {
+                    q.add(new Info(curr.node.right, curr.hd+1));
+                    max = Math.max(max, curr.hd+1);
+                }
+                if(curr.node.left != null) {
+                    q.add(new Info(curr.node.left, curr.hd+1));
+                    max = Math.max(max, curr.hd+1);
+                }
+            }
+        }
+        for(int i=0; i<=max;i++) {
+            Node curr = map.get(i);
+            ans.add(curr.data);
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         Node root = new Node(1);
         root.left = new Node(2);
