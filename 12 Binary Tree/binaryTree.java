@@ -95,6 +95,26 @@ public class binaryTree {
             int selfDia = lht+rht+1;
             return Math.max(selfDia,Math.max(ltDia, rtDia));
         }
+
+        class Info {
+            int dia;
+            int ht;
+            public Info(int dia, int ht) {
+                this.dia = dia;
+                this.ht = ht;
+            }
+        }
+
+        public Info diameter2(Node root) {
+            if(root==null) {
+                return new Info(0, 0);
+            }
+            Info ltInfo = diameter2(root.left);
+            Info rtInfo = diameter2(root.right);
+            int d = Math.max(Math.max(ltInfo.dia, rtInfo.dia), ltInfo.ht+rtInfo.ht+1);
+            int h = Math.max(ltInfo.ht, rtInfo.ht) + 1;
+            return new Info(d, h);
+        }
     }
 
     public static void main(String[] args) {
