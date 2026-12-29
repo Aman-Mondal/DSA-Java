@@ -1,8 +1,6 @@
 import java.util.*;
 import java.util.LinkedList;
 
-import javax.swing.tree.TreeNode;
-
 public class topView {
 
     static class Node {
@@ -96,6 +94,18 @@ public class topView {
             ans.add(curr.data);
         }
         return ans;
+    }
+
+    public static void klvl(Node root, int level, int k) {
+        if(root == null) {
+            return;
+        }
+        if(level==k) {
+            System.out.println(root.data+" ");
+            return;
+        }
+        klvl(root.left, level+1, k);
+        klvl(root.right, level+1, k);
     }
 
     public static void main(String[] args) {
